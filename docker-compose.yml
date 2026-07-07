@@ -4,6 +4,7 @@ services:
   kong:
     image: kong:3.9.3
     container_name: kong
+    user: root                  # ต้อง bind port <1024 (80/443) จำเป็นต้องเป็น root
     network_mode: host          # ใช้ host network -> ไม่ต้อง map ports
     init: true                  # reap zombie process ให้ถูกต้อง (tini)
     restart: always
