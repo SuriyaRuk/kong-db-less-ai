@@ -39,6 +39,15 @@ for ((i = 1; i <= SVC_COUNT; i++)); do
   read -rp "  Route path [/$SVC_NAME]: " ROUTE_PATH
   ROUTE_PATH=${ROUTE_PATH:-/$SVC_NAME}
 
+  read -rp "  Route host (Host header สำหรับ matching, เว้นว่าง = ทุก host) []: " ROUTE_HOST
+
+  ROUTE_HOSTS_BLOCK=""
+  if [ -n "$ROUTE_HOST" ]; then
+    ROUTE_HOSTS_BLOCK="        hosts:
+          - $ROUTE_HOST
+"
+  fi
+
   cat >> "$KONG_YML" <<EOF
   - name: $SVC_NAME
     url: $SVC_PROTO://$SVC_HOST:$SVC_PORT
@@ -46,7 +55,7 @@ for ((i = 1; i <= SVC_COUNT; i++)); do
       - name: ${SVC_NAME}-route
         paths:
           - $ROUTE_PATH
-        strip_path: true
+${ROUTE_HOSTS_BLOCK}        strip_path: true
         preserve_host: true
 EOF
 done
