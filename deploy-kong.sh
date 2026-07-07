@@ -63,6 +63,6 @@ if [[ "$DO_DEPLOY" =~ ^[Yy]$ ]]; then
   echo "รอ Kong เริ่มทำงาน..."
   sleep 3
   docker compose ps
-  echo "Proxy:  http://<host>:8000"
-  echo "Admin:  http://<host>:8001"
+  echo "Proxy:  http://<host>"
+  echo "Admin:  http://127.0.0.1:8001 (bind localhost เท่านั้น)"
 fi
